@@ -1,0 +1,148 @@
+﻿@model IEnumerable<ResidentEvil.Models.Entry>
+
+@{
+    ViewData["Title"] = "Main Story";
+
+    var timeline = new[]
+    {
+        new { Era = "1998: The fall of Umbrella", Year = "1998", Title = "Resident Evil Zero", Key = "Resident Evil Zero",
+              Characters = "Rebecca Chambers, Billy Coen",
+              Text = "On the eve of the mansion incident, a young S.T.A.R.S. medic and an escaped convict are thrown together on a stalled train. Their way through an Umbrella training facility uncovers how the virus was first created and who profited from it.",
+              Connects = "Rebecca returns in the next game; the research behind the T-Virus is the root of everything that follows." },
+
+        new { Era = "1998: The fall of Umbrella", Year = "1998", Title = "Resident Evil", Key = "Resident Evil",
+              Characters = "Chris Redfield, Jill Valentine, Albert Wesker, Barry Burton, Rebecca Chambers",
+              Text = "S.T.A.R.S. is sent into the Arklay Mountains to find a missing team and ends up trapped in the Spencer Mansion. Beneath it lies a secret Umbrella laboratory, and the captain's betrayal changes the series forever.",
+              Connects = "The mansion's destruction does not stop Umbrella. Chris, Jill and Barry become the core of the fight against it." },
+
+        new { Era = "1998: The fall of Umbrella", Year = "Sept 1998", Title = "Resident Evil Outbreak", Key = "Resident Evil Outbreak",
+              Characters = "Alyssa Ashcroft and the other survivors",
+              Text = "While the virus spreads through Raccoon City, ordinary people try to escape before the city is sealed off. The story follows a group of survivors, among them a newspaper reporter.",
+              Connects = "Alyssa Ashcroft is the mother of Grace, the new protagonist of Requiem." },
+
+        new { Era = "1998: The fall of Umbrella", Year = "Sept 1998", Title = "Resident Evil 2", Key = "Resident Evil 2",
+              Characters = "Leon S. Kennedy, Claire Redfield, Ada Wong, Sherry Birkin",
+              Text = "A rookie cop on his first day and a student searching for her brother meet in a city overrun by the infected. At the police station they face the G-Virus, created by William Birkin, and the daughter he left behind.",
+              Connects = "Leon and Sherry both return in later games; Ada's secret agenda follows Leon for years." },
+
+        new { Era = "1998: The fall of Umbrella", Year = "Sept 1998", Title = "Resident Evil 3", Key = "Resident Evil 3",
+              Characters = "Jill Valentine, Carlos Oliveira, Nemesis",
+              Text = "Jill tries to leave Raccoon City while a relentless bio-weapon hunts the last S.T.A.R.S. members. The government's answer is a missile strike that wipes the city off the map.",
+              Connects = "The destruction of Raccoon City is the event the series keeps returning to, all the way to Requiem." },
+
+        new { Era = "1998: The fall of Umbrella", Year = "Dec 1998", Title = "Resident Evil: Code Veronica", Key = "Resident Evil: Code Veronica",
+              Characters = "Claire Redfield, Chris Redfield, Steve Burnside, Alexia and Alfred Ashford",
+              Text = "Claire's search for her brother leads her to an Umbrella island prison and later to an Antarctic base, where the Ashford family's experiments have gone terribly wrong.",
+              Connects = "Albert Wesker reappears here, and his plans drive the series for the next decade." },
+
+        new { Era = "2004 to 2013: After Raccoon City", Year = "2004", Title = "Resident Evil 4", Key = "Resident Evil 4",
+              Characters = "Leon S. Kennedy, Ashley Graham, Ada Wong",
+              Text = "Leon, now a government agent, travels to rural Spain to rescue the President's daughter from a cult whose parasites control its victims.",
+              Connects = "A new threat (the Plagas) appears, separate from Umbrella's viruses but tied to the same shadowy world." },
+
+        new { Era = "2004 to 2013: After Raccoon City", Year = "2005", Title = "Resident Evil: Revelations", Key = "Resident Evil: Revelations",
+              Characters = "Jill Valentine, Parker Luciani",
+              Text = "Jill and her new partner investigate a ghost ship and a ruined floating city, where a terrorist group named Veltro has planned a bioterror attack.",
+              Connects = "Shows the new anti-bioterrorism groups that grow out of Umbrella's collapse." },
+
+        new { Era = "2004 to 2013: After Raccoon City", Year = "2009", Title = "Resident Evil 5", Key = "Resident Evil 5",
+              Characters = "Chris Redfield, Sheva Alomar, Albert Wesker",
+              Text = "Chris goes to Africa to stop the sale of bio-weapons and finds Wesker behind a plan to infect the world with the Uroboros virus.",
+              Connects = "Closes Wesker's story and the long fight against Umbrella's legacy." },
+
+        new { Era = "2004 to 2013: After Raccoon City", Year = "2011", Title = "Resident Evil: Revelations 2", Key = "Resident Evil: Revelations 2",
+              Characters = "Claire Redfield, Moira Burton, Barry Burton, Natalia",
+              Text = "Claire and Moira wake up on a prison island and are forced to survive a cruel experiment. Barry arrives years later looking for his daughter.",
+              Connects = "Links the Redfield and Burton families and ties back to Wesker's research." },
+
+        new { Era = "2004 to 2013: After Raccoon City", Year = "2013", Title = "Resident Evil 6", Key = "Resident Evil 6",
+              Characters = "Leon S. Kennedy, Chris Redfield, Jake Muller, Sherry Birkin, Ada Wong",
+              Text = "A new virus, the C-Virus, causes a global crisis, and four campaigns follow the heroes across the world. Old faces from Raccoon City meet again.",
+              Connects = "Leon and Sherry are now agents of the Division of Security Operations, the group Leon belongs to in Requiem." },
+
+        new { Era = "2017 to 2021: The Winters saga", Year = "2017", Title = "Resident Evil 7: Biohazard", Key = "Resident Evil 7: Biohazard",
+              Characters = "Ethan Winters, Mia Winters, the Baker family, Eveline",
+              Text = "Ethan follows a message from his missing wife to a decaying plantation in Louisiana, where an unusual family and a new kind of bio-weapon wait for him.",
+              Connects = "Returns to close-up survival horror and introduces the Mold, the next stage of the series' threats." },
+
+        new { Era = "2017 to 2021: The Winters saga", Year = "2021", Title = "Resident Evil Village", Key = "Resident Evil Village",
+              Characters = "Ethan Winters, Mother Miranda, Lady Dimitrescu, Heisenberg, Chris Redfield",
+              Text = "Years later, Ethan is pulled into a snowbound European village ruled by four lords and the mysterious Mother Miranda, as he fights to save his daughter.",
+              Connects = "Brings Ethan's story to its end and shows how far the series' mythology has grown since Raccoon City." },
+
+        new { Era = "2026: A new chapter", Year = "2026", Title = "Resident Evil Requiem", Key = "Resident Evil Requiem",
+              Characters = "Grace Ashcroft, Leon S. Kennedy",
+              Text = "About 28 years after the missile strike, FBI analyst Grace Ashcroft investigates deaths connected to the survivors of Raccoon City. Leon is investigating too, and both are pulled back toward the ruins of the city.",
+              Connects = "Brings the story full circle: Raccoon City, Outbreak's survivors and Leon's long career all meet again." }
+    };
+
+    var threads = new[]
+    {
+        new { Name = "Umbrella and its legacy", Text = "From the Spencer Mansion to Wesker's final plan, Umbrella's research is the root of almost every outbreak, and its collapse leaves the world full of copycat groups." },
+        new { Name = "The heroes' families", Text = "Chris, Claire, Jill and Barry cross paths over twenty years, and their stories return in the later games." },
+        new { Name = "Leon's journey", Text = "A rookie on his first day in Resident Evil 2, a government agent in 4 and 6, and a veteran again in Requiem." },
+        new { Name = "Sherry Birkin", Text = "A child fleeing Raccoon City in Resident Evil 2 becomes an agent in Resident Evil 6, linking two eras." },
+        new { Name = "The viruses", Text = "T-Virus, G-Virus, Uroboros, C-Virus and the Mold are different stages of the same race to weaponize life. The Plagas are a separate parasite, but share the same world." },
+        new { Name = "Raccoon City", Text = "The city that opened the series is also where it circles back to, the place every survivor still carries with them." }
+    };
+
+    Func<string, ResidentEvil.Models.Entry?> find = key =>
+        Model.FirstOrDefault(e => string.Equals(e.Name, key, StringComparison.OrdinalIgnoreCase));
+
+    string? lastEra = null;
+}
+
+<h1>The Resident Evil Universe</h1>
+
+<p class="text-secondary mb-4">
+    The main games in story order, from the Raccoon City outbreak to today. Contains spoilers.
+    Click a game's title to open its page.
+</p>
+
+@foreach (var item in timeline)
+{
+    if (item.Era != lastEra)
+    {
+        <h2 class="text-danger mt-5 mb-3">@item.Era</h2>
+        lastEra = item.Era;
+    }
+
+    var entry = find(item.Key);
+
+    <div class="row mb-3">
+        <div class="col-md-2 text-md-end">
+            <span class="fs-4 text-danger" style="font-family: 'Courier New', monospace;">@item.Year</span>
+        </div>
+        <div class="col-md-10">
+            <div class="wiki-card p-3">
+                <h4 class="mb-1">
+                    @if (entry != null)
+                    {
+                        <a asp-action="Details" asp-route-id="@entry.Id" class="text-danger text-decoration-none">@item.Title</a>
+                    }
+                    else
+                    {
+                        <span>@item.Title</span>
+                    }
+                </h4>
+                <p class="small text-secondary mb-2">@item.Characters</p>
+                <p class="mb-2">@item.Text</p>
+                <p class="small mb-0"><strong class="text-danger">Connects to:</strong> @item.Connects</p>
+            </div>
+        </div>
+    </div>
+}
+
+<h2 class="text-danger mt-5 mb-3">Threads that connect everything</h2>
+
+<div class="row mb-5">
+    @foreach (var t in threads)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="wiki-card p-3 h-100 border-danger">
+                <h5 class="text-danger">@t.Name</h5>
+                <p class="mb-0">@t.Text</p>
+            </div>
+        </div>
+    }
+</div>

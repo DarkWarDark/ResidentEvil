@@ -15,7 +15,7 @@ public class HomeController : Controller
     }
 
     public async Task<IActionResult> Index() => View(await _entryService.GetFeaturedEntriesAsync());
-    public IActionResult Story() => View();
+    public async Task<IActionResult> Story() => View(await _entryService.GetAllEntriesAsync());
     public IActionResult Gallery() => View();
     public IActionResult Entries() => View(_entryService.GetAllEntries());
     public async Task<IActionResult> Details(int id)
