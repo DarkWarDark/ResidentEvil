@@ -16,13 +16,9 @@ namespace ResidentEvil.Controllers
         }
 
         [AllowAnonymous]
-        public async Task<IActionResult> Index()
-        {
-            var entries = await _entryService.GetAllEntriesAsync();
-            return View(entries);
-        }
+        public IActionResult Index() => RedirectToAction("Entries", "Home");
 
-        // ---------- GALLERY ----------
+        //  GALLERY
 
         [AllowAnonymous]
         public async Task<IActionResult> Gallery()
