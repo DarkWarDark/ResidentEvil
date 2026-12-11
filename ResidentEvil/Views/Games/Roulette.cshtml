@@ -1,7 +1,16 @@
-﻿@using System.Text.Encodings.Web
-@model IEnumerable<ResidentEvil.Models.Entry>
+﻿@model IEnumerable<ResidentEvil.Models.Entry>
 
-@* Sunetele încărcate în pagină *@
+@{
+    // Data for the script: name, image and the link to the entry's page
+    var rouletteData = Model.Select(e => new
+    {
+        name = e.Name,
+        image = e.ImageUrl,
+        url = Url.Action("Details", "Home", new { id = e.Id })
+    });
+}
+
+@* sounds *@
 <audio id="final-sound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
 
 <div class="container text-center mt-5">
@@ -14,6 +23,8 @@
     <button id="spin-button" class="btn btn-lg btn-danger px-5 py-3 fw-bold">SPIN THE WHEEL</button>
 
     <div id="result-link-container" class="mt-4" style="display: none;">
+        <img id="result-image" class="img-fluid rounded border border-danger mb-3"
+             style="max-height: 260px; display: none;" alt="" />
         <p class="text-white small mb-2">Intel acquired. Proceed to files?</p>
         <a id="game-link" href="#" class="btn btn-outline-info btn-lg">
             OPEN FILE: <span id="link-text"></span>
@@ -23,27 +34,22 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        const entries = [];
-        @foreach (var item in Model)
-        {
-                @:entries.push({ name: "@Html.Raw(item.Name)", page: "@item.PageName" });
-        }
+        const entries = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(rouletteData));
 
         const btn = document.getElementById('spin-button');
         const display = document.getElementById('game-display');
         const linkContainer = document.getElementById('result-link-container');
         const gameLink = document.getElementById('game-link');
         const linkText = document.getElementById('link-text');
+        const resultImage = document.getElementById('result-image');
         const finalSound = document.getElementById('final-sound');
 
-        // Link direct către un sunet de tip "Click" mecanic
         const tickUrl = "https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3";
 
         if (btn) {
             btn.addEventListener('click', function() {
                 if (entries.length === 0) return;
 
-                // Resetare interfață
                 linkContainer.style.display = 'none';
                 display.classList.remove('animate__animated', 'animate__shakeX');
                 btn.disabled = true;
@@ -58,11 +64,9 @@
                     display.innerText = selected.name;
                     display.style.color = counter % 2 === 0 ? "#ff0000" : "#ffffff";
 
-                    // --- REPARARE SUNET TICK ---
-                    // Cream un obiect nou de sunet la fiecare iterație (clonare)
                     let audioClone = new Audio(tickUrl);
                     audioClone.volume = 0.4;
-                    audioClone.play().catch(() => { /* Ignorăm blocarea browserului */ });
+                    audioClone.play().catch(() => { /* browser may block autoplay */ });
 
                     counter++;
                     if (counter > totalSpins) {
@@ -71,17 +75,22 @@
                         display.style.color = "#ff0000";
                         display.classList.add('animate__animated', 'animate__shakeX');
 
-                        // Sunetul de final
                         finalSound.currentTime = 0;
-                        finalSound.play();
+                        finalSound.play().catch(() => { });
 
-                        if (selected.page && selected.page !== "") {
-                            gameLink.href = "/Home/" + selected.page;
-                            linkText.innerText = selected.name;
-                            linkContainer.style.display = 'block';
+                        gameLink.href = selected.url;
+                        linkText.innerText = selected.name;
+
+                        if (selected.image) {
+                            resultImage.src = selected.image;
+                            resultImage.style.display = 'inline-block';
+                        } else {
+                            resultImage.style.display = 'none';
                         }
+
+                        linkContainer.style.display = 'block';
                     }
-                }, 130); // 130ms oferă timp sunetului să se audă clar
+                }, 130);
             });
         }
     });
