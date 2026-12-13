@@ -39,6 +39,7 @@
     ViewData["Title"] = Model.Name;
     var embed = string.IsNullOrWhiteSpace(Model.VideoUrl) ? null : YouTubeEmbed(Model.VideoUrl);
     var looksLikeYouTube = !string.IsNullOrWhiteSpace(Model.VideoUrl) && Model.VideoUrl.Contains("youtu", StringComparison.OrdinalIgnoreCase);
+    var related = ViewBag.RelatedEntries as List<ResidentEvil.Models.Entry> ?? new List<ResidentEvil.Models.Entry>();
 }
 
 <h1><i>@Model.Name</i></h1>
@@ -97,7 +98,25 @@
             <p class="mb-1"><strong>Platform:</strong> @Model.Platform</p>
             <p class="mb-0"><strong>Released:</strong> @Model.ReleaseYear.ToString("dd MMM yyyy")</p>
         </div>
-
+        @if (related.Any())
+        {
+            <div class="wiki-card p-3 mt-3">
+                <h6 class="text-danger text-uppercase mb-3">Related entries</h6>
+                @foreach (var cat in ResidentEvil.Models.EntryCategories.All)
+                {
+                    var items = related.Where(r => r.Category == cat).ToList();
+                    if (!items.Any()) { continue; }
+                    var label = cat == "Virus" ? "Viruses" : cat + "s";
+                    <div class="text-secondary small mt-2">@label</div>
+                    <ul class="list-unstyled mb-1">
+                        @foreach (var item in items)
+                        {
+                            <li><a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id" class="link-light">@item.Name</a></li>
+                        }
+                    </ul>
+                }
+            </div>
+        }
         <div class="mt-3 d-flex gap-2">
             <a asp-action="Entries" class="btn btn-outline-light btn-sm">Back to Archive</a>
             @if (User.IsInRole("Admin"))

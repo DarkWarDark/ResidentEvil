@@ -8,10 +8,12 @@ using ResidentEvil.Services;
 public class HomeController : Controller
 {
     private readonly IEntryService _entryService;
+    private readonly IRelationService _relationService;
 
-    public HomeController(IEntryService entryService)
+    public HomeController(IEntryService entryService, IRelationService relationService)
     {
         _entryService = entryService;
+        _relationService = relationService;
     }
 
     public async Task<IActionResult> Index() => View(await _entryService.GetFeaturedEntriesAsync());
@@ -27,7 +29,7 @@ public class HomeController : Controller
         {
             return NotFound();
         }
-
+        ViewBag.RelatedEntries = await _relationService.GetRelatedAsync(id);
         return View(entry); // Views/Home/Details.cshtml
     }
 
