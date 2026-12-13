@@ -9,11 +9,23 @@
         }
     </div>
 
-    <div class="btn-group mb-4" role="group">
-        <button type="button" class="btn btn-outline-secondary active filter-btn" onclick="filterEntries('all', this)">All</button>
-        <button type="button" class="btn btn-outline-danger filter-btn" onclick="filterEntries('Game', this)">Games</button>
-        <button type="button" class="btn btn-outline-info filter-btn" onclick="filterEntries('Character', this)">Characters</button>
-        <button type="button" class="btn btn-outline-success filter-btn" onclick="filterEntries('Location', this)">Locations</button>
+    @{
+        var categories = ResidentEvil.Models.EntryCategories.All;
+    }
+    <div class="row g-2 mb-4">
+        <div class="col-12 col-md-4 col-lg-3">
+            <select id="categoryFilter" class="form-select bg-dark text-white border-danger" aria-label="Filter by type">
+                <option value="all">All types (@Model.Count())</option>
+                @foreach (var c in categories)
+                {
+                    <option value="@c">@c (@Model.Count(e => (e.Category ?? "Game") == c))</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-md-8 col-lg-5">
+            <input id="nameSearch" type="search" class="form-control bg-dark text-white border-danger"
+                   placeholder="Search by name..." autocomplete="off" />
+        </div>
     </div>
 
     <table class="table table-dark table-hover border-danger">
@@ -39,12 +51,20 @@
                         {
                             <span class="badge bg-success">Location</span>
                         }
+                        else if (item.Category == "Virus")
+                        {
+                            <span class="badge bg-danger">Virus</span>
+                        }
+                        else if (item.Category == "Organization")
+                        {
+                            <span class="badge bg-primary">Organization</span>
+                        }
                         else
                         {
                             <span class="badge bg-danger">Game</span>
                         }
                     </td>
-                    <td class="fw-bold">@item.Name</td>
+                    <td class="fw-bold entry-name">@item.Name</td>
                     <td>@item.Platform</td>
                     <td>@item.ReleaseYear.ToString("dd MMM yyyy")</td>
                     <td>
@@ -72,6 +92,7 @@
             }
         </tbody>
     </table>
+    <p id="noResults" class="text-secondary d-none">No entries match your filters.</p>
 </div>
 
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true"

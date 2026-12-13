@@ -3,7 +3,7 @@ using ResidentEvil.Services;
 using ResidentEvil.Repositories;
 using ResidentEvil.Data;
 using Microsoft.AspNetCore.Identity;
-using ResidentEvil.Services;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -77,6 +77,11 @@ using (var dbScope = app.Services.CreateScope())
     {
         var dbContext = dbServices.GetRequiredService<ApplicationDbContext>();
         dbContext.Database.Migrate();
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            ContentSeeder.Seed(db);
+        }
         Console.WriteLine(" --- Database Updated Successfully ---");
     }
     catch (Exception ex)
