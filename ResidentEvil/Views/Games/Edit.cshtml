@@ -41,6 +41,29 @@
             <input asp-for="IsFeatured" class="form-check-input" />
             <label asp-for="IsFeatured" class="form-check-label">Show on the home page</label>
         </div>
+        @{
+            var allEntries = ViewBag.AllEntries as List<ResidentEvil.Models.Entry> ?? new List<ResidentEvil.Models.Entry>();
+            var relatedIds = ViewBag.RelatedIds as List<int> ?? new List<int>();
+        }
+        <div class="mb-4">
+            <label class="form-label">Related entries</label>
+            <div class="border border-warning rounded p-3" style="max-height: 320px; overflow-y: auto;">
+                @foreach (var cat in ResidentEvil.Models.EntryCategories.All)
+                {
+                    var group = allEntries.Where(e => e.Category == cat).ToList();
+                    if (!group.Any()) { continue; }
+                    <div class="text-warning small fw-bold mt-2">@cat</div>
+                    foreach (var other in group)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="relatedIds"
+                                   value="@other.Id" id="rel_@other.Id" @(relatedIds.Contains(other.Id) ? "checked" : null) />
+                            <label class="form-check-label" for="rel_@other.Id">@other.Name</label>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
         <div class="form-group">
             <label>Page Name (RE4, Village, etc.)</label>
             <input asp-for="PageName" class="form-control bg-dark text-white border-warning"   />

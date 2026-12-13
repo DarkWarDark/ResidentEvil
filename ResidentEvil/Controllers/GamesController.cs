@@ -9,10 +9,12 @@ namespace ResidentEvil.Controllers
     public class GamesController : Controller
     {
         private readonly IEntryService _entryService;
+        private readonly IRelationService _relationService;
 
-        public GamesController(IEntryService entryService)
+        public GamesController(IEntryService entryService, IRelationService relationService)
         {
             _entryService = entryService;
+            _relationService = relationService;
         }
 
         [AllowAnonymous]
@@ -137,13 +139,14 @@ namespace ResidentEvil.Controllers
         {
             var entry = await _entryService.GetEntryByIdAsync(id);
             if (entry == null) return NotFound();
+            await LoadRelationData(id);
             return View(entry);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Edit(int id, Entry entry)
+        public async Task<IActionResult> Edit(int id, Entry entry, int[] relatedIds)
         {
             if (id != entry.Id) return NotFound();
             if (string.IsNullOrEmpty(entry.PageName)) entry.PageName = "Details";
@@ -151,11 +154,13 @@ namespace ResidentEvil.Controllers
             try
             {
                 await _entryService.UpdateEntryAsync(entry);
+                await _relationService.SetRelatedAsync(entry.Id, relatedIds);
                 return RedirectToAction("Entries", "Home");
             }
             catch (Exception ex)
             {
                 ModelState.AddModelError("", "Save error: " + ex.Message);
+                await LoadRelationData(entry.Id, relatedIds);
                 return View(entry);
             }
         }
@@ -177,12 +182,18 @@ namespace ResidentEvil.Controllers
             return Json(results.Select(e => new { e.Id, e.Name, e.Category }));
         }
 
-        // ---------- HELPERS ----------
+        // HELPERS 
 
         private async Task LoadEntryDropdown(int? selectedId = null)
         {
             var entries = await _entryService.GetAllEntriesAsync();
             ViewBag.EntryId = new SelectList(entries, "Id", "Name", selectedId);
+        }
+        private async Task LoadRelationData(int entryId, IEnumerable<int>? selected = null)
+        {
+            var all = await _entryService.GetAllEntriesAsync();
+            ViewBag.AllEntries = all.Where(e => e.Id != entryId).OrderBy(e => e.Name).ToList();
+            ViewBag.RelatedIds = (selected ?? await _relationService.GetRelatedIdsAsync(entryId)).ToList();
         }
     }
 }

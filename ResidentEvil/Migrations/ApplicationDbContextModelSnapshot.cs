@@ -250,6 +250,21 @@ namespace ResidentEvil.Migrations
                     b.ToTable("Entries");
                 });
 
+            modelBuilder.Entity("ResidentEvil.Models.EntryRelation", b =>
+                {
+                    b.Property<int>("EntryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("RelatedEntryId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("EntryId", "RelatedEntryId");
+
+                    b.HasIndex("RelatedEntryId");
+
+                    b.ToTable("EntryRelations");
+                });
+
             modelBuilder.Entity("ResidentEvil.Models.GalleryItem", b =>
                 {
                     b.Property<int>("Id")
@@ -348,6 +363,25 @@ namespace ResidentEvil.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ResidentEvil.Models.EntryRelation", b =>
+                {
+                    b.HasOne("ResidentEvil.Models.Entry", "Entry")
+                        .WithMany()
+                        .HasForeignKey("EntryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ResidentEvil.Models.Entry", "RelatedEntry")
+                        .WithMany()
+                        .HasForeignKey("RelatedEntryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Entry");
+
+                    b.Navigation("RelatedEntry");
                 });
 
             modelBuilder.Entity("ResidentEvil.Models.GalleryItem", b =>

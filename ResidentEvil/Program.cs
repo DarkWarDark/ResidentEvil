@@ -17,7 +17,9 @@ builder.Services.AddScoped<IEntryRepository, EntryRepository>();
 
 // services
 builder.Services.AddScoped<IEntryService, EntryService>();
+builder.Services.AddScoped<IRelationService, RelationService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+
 
 
 // login
@@ -81,6 +83,7 @@ using (var dbScope = app.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
             ContentSeeder.Seed(db);
+            RelationSeeder.Seed(db);
         }
         Console.WriteLine(" --- Database Updated Successfully ---");
     }
