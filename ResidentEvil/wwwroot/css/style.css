@@ -90,3 +90,60 @@ h1 {
 .game-link .game-info h6 {
     color: #fbff00; 
 }
+
+.wiki-link {
+    color: #ff5c5c;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(255, 92, 92, .35);
+    text-underline-offset: 4px;
+}
+
+    .wiki-link:hover, .wiki-link:focus {
+        color: #ff8a8a;
+        text-decoration-color: currentColor;
+    }
+
+.wiki-preview {
+    position: absolute;
+    z-index: 1080;
+    width: 260px;
+    padding: 12px;
+    background: #1a0b0b;
+    color: #eee;
+    border: 1px solid #8b0000;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .6);
+    pointer-events: none;
+}
+
+    .wiki-preview[hidden] {
+        display: none;
+    }
+
+.wiki-preview-image {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.wiki-preview-name, .wiki-preview-category {
+    display: block;
+}
+
+.wiki-preview-category {
+    font-size: .75rem;
+    text-transform: uppercase;
+    color: #ff5c5c;
+}
+
+.wiki-preview-text {
+    margin: 6px 0 0;
+    font-size: .85rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

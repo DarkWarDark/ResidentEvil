@@ -74,12 +74,13 @@
         <div class="wiki-card p-4">
             @if (!string.IsNullOrWhiteSpace(Model.Description))
             {
-                <p style="white-space: pre-line;">@Model.Description</p>
+                <p data-wiki-links style="white-space: pre-line;">@Model.Description</p>
             }
             else
             {
                 <p class="text-secondary mb-0">No description has been added yet.</p>
             }
+
         </div>
     </div>
 
@@ -126,3 +127,5 @@
         </div>
     </div>
 </div>
+
+<script src="~/js/wiki-links.js" asp-append-version="true"></script>

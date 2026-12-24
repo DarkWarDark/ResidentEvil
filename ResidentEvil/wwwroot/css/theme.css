@@ -1,0 +1,99 @@
+/* Visual polish, loaded after style.css. Remove its <link> to undo. */
+
+/* Darker page with a soft, still vignette */
+body, main { background-color: #141417; }
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    box-shadow: inset 0 0 140px rgba(0, 0, 0, .5);
+}
+
+/* Each page rises into view */
+main { animation: rise .6s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* Titles: glow, plus a red line that draws itself */
+main h1 { text-shadow: 0 2px 12px rgba(0, 0, 0, .9); }
+main h1::after {
+    content: "";
+    display: block;
+    height: 2px;
+    margin: 8px 0 16px;
+    background: linear-gradient(90deg, #a63d46, transparent);
+    transform-origin: left;
+    animation: draw .9s ease-out;
+}
+@keyframes draw { from { transform: scaleX(0); } }
+
+/* Sidebar */
+#wiki-sidebar { border-right: 1px solid #2a1214; box-shadow: 4px 0 24px rgba(0, 0, 0, .25); }
+#wiki-sidebar .nav-link {
+    border-left: 3px solid transparent;
+    transition: background .2s, border-color .2s, padding-left .2s;
+}
+#wiki-sidebar .nav-link:hover,
+#wiki-sidebar .nav-link:focus-visible {
+    border-left-color: #a63d46;
+    background: linear-gradient(90deg, rgba(166, 61, 70, .25), transparent);
+    padding-left: 1.4rem;
+}
+
+/* Boxes, buttons, tables */
+.wiki-card { transition: border-color .3s, box-shadow .3s; }
+.wiki-card:hover { border-color: #a63d46; box-shadow: 0 0 22px rgba(166, 61, 70, .3); }
+main .btn { transition: transform .15s, box-shadow .15s, background-color .15s; }
+main .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(166, 61, 70, .4); }
+main tbody tr { transition: box-shadow .2s; }
+main tbody tr:hover { box-shadow: inset 4px 0 0 #a63d46; }
+
+/* Clickable picture cards lift and brighten */
+main a:has(img) { display: block; transition: transform .25s, filter .25s; }
+main a:has(img):hover { transform: translateY(-6px); filter: brightness(1.15) drop-shadow(0 8px 18px rgba(166, 61, 70, .5)); }
+
+/* Muted reds everywhere else */
+.text-danger { color: #cf7278 !important; }
+.border-danger { border-color: #5c2227 !important; }
+.btn-danger { background-color: #6e232a; border-color: #6e232a; }
+.btn-outline-danger { border-color: #5c2227; color: #d9a0a4; }
+.btn-outline-danger:hover { background-color: #6e232a; border-color: #6e232a; }
+.wiki-card { background-color: #1f1f23; border-color: #38383e; }
+a.wiki-link { color: #d99094; }
+a.wiki-link:hover, a.wiki-link:focus { color: #dca4a7; }
+.wiki-preview { border-color: #5c2227; }
+.wiki-preview-category { color: #cf7278; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Gold headings and links, matching the home page */
+main :is(h1, h2, h3, h4, h5, h6) { color: #e3dca6 !important; }
+main a:not(.btn), main a.link-light, a.wiki-link { color: #e0b050 !important; }
+main a:not(.btn):hover, main a:not(.btn):focus-visible, a.wiki-link:hover, a.wiki-link:focus { color: #f2cd7c !important; }
+a.wiki-link { text-decoration-color: rgba(224, 176, 80, .35); }
+main h1::after { background: linear-gradient(90deg, #e0b050, transparent); }
+.wiki-preview-category { color: #e0b050; }
+
+/* Home page tiles: lift and glow on hover or keyboard focus */
+main a.tile { display: block; transition: transform .25s; }
+main a.tile .tile-art { transition: box-shadow .25s, border-color .25s, filter .25s; }
+main a.tile:hover, main a.tile:focus-visible { transform: translateY(-6px); filter: none; }
+main a.tile:hover .tile-art, main a.tile:focus-visible .tile-art {
+    border-color: #f2cd7c;
+    box-shadow: 0 0 18px rgba(224, 176, 80, .65);
+    filter: brightness(1.2);
+}
+
+/* Gallery viewer */
+.viewer-thumb { cursor: zoom-in; }
+.viewer { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; padding: 0; border: 0; background: rgba(0, 0, 0, .94); color: #eee; }
+.viewer[open] { display: flex; align-items: center; justify-content: space-between; }
+.viewer figure { margin: 0; text-align: center; }
+.viewer figure img { max-width: 80vw; max-height: 78vh; }
+.viewer figcaption { margin: .75rem 0 .25rem; }
+.viewer a { color: #e0b050; }
+.viewer button { background: none; border: 0; color: #e3dca6; font-size: 3rem; padding: 0 1rem; }
+.viewer .viewer-close { position: absolute; top: .5rem; right: .5rem; }
