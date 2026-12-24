@@ -24,4 +24,8 @@
     <PackageReference Include="NuGet.Protocol" Version="8.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Views\Quiz\" />
+  </ItemGroup>
+
 </Project>

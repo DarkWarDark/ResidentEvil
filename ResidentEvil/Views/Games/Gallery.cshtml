@@ -11,14 +11,15 @@
 
     <div class="row">
         @* verificare *@
-        @if (Model != null)
+        @if (Model != null && Model.Any())
         {
             @foreach (var item in Model)
             {
                 <div class="col-md-3 mb-4">
                     <div class="card bg-dark border-secondary h-100 shadow">
                         @* Afișăm imaginea trimisă (pe net sau locală) *@
-                        <img src="@item.ImageUrl" class="card-img-top" style="height: 180px; object-fit: cover;" alt="Evidence">
+                        <img src="@item.ImageUrl" class="card-img-top" style="height: 180px; object-fit: cover;"
+                             alt="@(item.Caption ?? item.Entry?.Name ?? "Photo")" data-entry-id="@item.EntryId">
 
                         <div class="card-body p-2 text-center">
                             @* NOU: Afișăm Caption-ul completat în formular *@

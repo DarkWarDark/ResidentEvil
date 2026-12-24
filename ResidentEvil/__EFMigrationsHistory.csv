@@ -1,0 +1,12 @@
+MigrationId,ProductVersion
+20260427115154_InitialSQLite,10.0.8
+20260428073518_AddCategoryToEntries,10.0.8
+20260428084411_AddGalleryTable,10.0.8
+20260517141044_IntegrationOfIdentitySecurity,10.0.8
+20260517144306_UpdateProfilesToIdentityUser,10.0.8
+20260517150010_Baza,10.0.8
+20261128003350_AddEntryDescriptionAndImage,10.0.9
+20261128115935_RemoveUnusedGamesTable,10.0.9
+20261128123548_AddEntryIsFeatured,10.0.9
+20261128130200_AddEntryVideoUrl,10.0.9
+20261213131404_AddEntryRelations,10.0.9
